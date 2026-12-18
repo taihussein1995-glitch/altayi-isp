@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>إدارة المستخدمين</h1>
+
+<section class="panel">
+<h2>إضافة مستخدم جديد</h2>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+<label>اسم المستخدم
+<input name="username" required maxlength="80">
+</label>
+
+<label>كلمة المرور
+<input type="password" name="password" required minlength="12">
+</label>
+
+<label>الصلاحية
+<select name="role">
+<option value="staff">موظف</option>
+<option value="admin">مدير</option>
+</select>
+</label>
+
+<button type="submit">إضافة المستخدم</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>المستخدمون الحاليون</h2>
+<table>
+<tr><th>اسم المستخدم</th><th>الصلاحية</th></tr>
+{% for user in rows %}
+<tr>
+<td>{{ user.username }}</td>
+<td>{{ user.role }}</td>
+</tr>
+{% endfor %}
+</table>
+</section>
+{% endblock %}
