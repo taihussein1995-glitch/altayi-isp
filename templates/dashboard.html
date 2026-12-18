@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>لوحة التحكم — الطائي</h1>
+<section class="stats">
+<article>كل المشتركين <strong>{{ subscriber_count }}</strong></article>
+<article>المشتركون الفعالون <strong>{{ active_count }}</strong></article>
+<article>إجمالي الأرصدة <strong>{{ '%.2f'|format(total_balance) }}</strong></article>
+<article>عمليات التسديد <strong>{{ payment_count }}</strong></article>
+</section>
+<p>مرحباً {{ session.get('username') }} في نظام الطائي لإدارة مشتركي الإنترنت.</p>
+{% endblock %}
