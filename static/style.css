@@ -1,0 +1,173 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fa;
+    color: #263445;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+}
+
+header {
+    background: #102b46;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header small {
+    color: #49d5b0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav form, .inline {
+    display: inline;
+}
+
+nav button {
+    background: #d94b4b;
+    color: white;
+    border: 0;
+    padding: 9px 15px;
+    border-radius: 6px;
+}
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+h1, h2 {
+    color: #173d60;
+}
+
+.panel, .stats article {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 18px 0;
+    box-shadow: 0 3px 14px #152b4010;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.stats article strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 12px;
+    color: #087e70;
+}
+
+form label {
+    display: block;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+}
+
+button, .button {
+    display: inline-block;
+    background: #087e70;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 5px 0;
+}
+
+button:hover, .button:hover {
+    background: #075e55;
+}
+
+.danger {
+    background: #d94343;
+}
+
+.tablewrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e5eaf0;
+    text-align: right;
+}
+
+th {
+    background: #eaf1f7;
+}
+
+.flash {
+    padding: 12px;
+    border-radius: 7px;
+    background: #e1f5eb;
+}
+
+.narrow {
+    max-width: 450px;
+    margin: 50px auto;
+}
+
+@media (max-width: 600px) {
+    header {
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+        gap: 10px;
+    }
+
+    main {
+        width: 95%;
+        margin: 18px auto;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
