@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>استيراد المشتركين من Excel</h1>
+
+<section class="panel">
+<p>ارفع ملف Excel بصيغة XLSX.</p>
+<p>يجب أن يحتوي الملف على عمود username.</p>
+
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+<label>ملف المشتركين
+<input type="file" name="file" accept=".xlsx" required>
+</label>
+
+<button type="submit">استيراد البيانات</button>
+</form>
+</section>
+{% endblock %}
