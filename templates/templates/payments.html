@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>إدارة التسديدات</h1>
+
+<section class="panel">
+<h2>تسجيل تسديد جديد</h2>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+<label>المشترك
+<select name="username" required>
+<option value="">اختر المشترك</option>
+{% for s in subscribers %}
+<option value="{{ s.username }}">{{ s.name or s.username }} - {{ s.username }}</option>
+{% endfor %}
+</select>
+</label>
+
+<label>المبلغ
+<input type="number" name="amount" min="0.01" step="0.01" required>
+</label>
+
+<label>ملاحظات
+<input name="note">
+</label>
+
+<button type="submit">حفظ التسديد</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>آخر التسديدات</h2>
+<table>
+<tr><th>المشترك</th><th>المبلغ</th><th>التاريخ</th><th>ملاحظات</th></tr>
+{% for p in rows %}
+<tr>
+<td>{{ p.subscriber.name or p.subscriber.username }}</td>
+<td>{{ '%.2f'|format(p.amount) }}</td>
+<td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+<td>{{ p.note }}</td>
+</tr>
+{% endfor %}
+</table>
+</section>
+{% endblock %}
