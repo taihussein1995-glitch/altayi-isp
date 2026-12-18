@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel narrow">
+<h1>تسجيل الدخول — الطائي</h1>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>اسم المستخدم
+<input name="username" required autocomplete="username">
+</label>
+<label>كلمة المرور
+<input type="password" name="password" required autocomplete="current-password">
+</label>
+<button type="submit">دخول</button>
+</form>
+</section>
+{% endblock %}
